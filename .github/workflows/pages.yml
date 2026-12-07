@@ -1,0 +1,65 @@
+name: Publish site to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-pages
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Mirror the published site
+        run: |
+          set -euo pipefail
+          base="https://jellykit-tools-f4kptn.freebuff.site"
+          files=(
+            index.html
+            assets/styles.css
+            assets/core.js
+            assets/ui.js
+            assets/app.js
+            assets/tools-data.js
+            assets/tools-text.js
+            assets/tools-dev.js
+            assets/tools-images.js
+            assets/tools-pdf.js
+            assets/tools-design.js
+            assets/tools-utils.js
+            assets/tools-misc.js
+            assets/tools-popular.js
+            assets/vendor/jszip.min.js
+            assets/vendor/pdf-lib.min.js
+            assets/vendor/qrcode.js
+            assets/vendor/js-yaml.min.js
+            assets/vendor/pdf.min.mjs
+            assets/vendor/pdf.worker.min.mjs
+          )
+          rm -rf site
+          mkdir site
+          for f in "${files[@]}"; do
+            mkdir -p "site/$(dirname "$f")"
+            curl -fsSL --retry 3 "$base/$f" -o "site/$f"
+            test -s "site/$f"
+          done
+          touch site/.nojekyll
+
+      - name: Push to gh-pages
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          cd site
+          git init -q -b gh-pages
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Sync site from published JellyKit build"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" gh-pages
