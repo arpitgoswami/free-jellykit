@@ -48,6 +48,11 @@ jobs:
             assets/vendor/js-yaml.min.js
             assets/vendor/pdf.min.mjs
             assets/vendor/pdf.worker.min.mjs
+            assets/vendor/fontawesome/css/all.min.css
+            assets/vendor/fontawesome/webfonts/fa-solid-900.woff2
+            assets/vendor/fontawesome/webfonts/fa-regular-400.woff2
+            assets/vendor/fontawesome/webfonts/fa-brands-400.woff2
+            assets/vendor/fontawesome/webfonts/fa-v4compatibility.woff2
           )
           rm -rf site
           mkdir site
