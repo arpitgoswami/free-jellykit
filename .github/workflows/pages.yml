@@ -38,6 +38,7 @@ jobs:
             assets/tools-misc.js
             assets/tools-popular.js
             assets/tools-extra.js
+            assets/stats.js
             assets/img/og.jpg
             assets/img/home.jpg
             assets/img/tools.jpg
