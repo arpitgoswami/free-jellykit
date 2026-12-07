@@ -1,9 +1,9 @@
 # Free Jellykit
 
-**68 free browser tools for images, PDFs, data, code, text and files — no sign-up, no uploads, no server.**
+**74 free browser tools for images, PDFs, data, code, text and files — no sign-up, no uploads, no server.**
 
 [![Publish site](https://github.com/arpitgoswami/free-jellykit/actions/workflows/pages.yml/badge.svg)](https://github.com/arpitgoswami/free-jellykit/actions/workflows/pages.yml)
-![tools](https://img.shields.io/badge/tools-68-3554f5)
+![tools](https://img.shields.io/badge/tools-74-3554f5)
 ![dependencies](https://img.shields.io/badge/runtime-vanilla%20JS-111111)
 ![uploads](https://img.shields.io/badge/uploads-none-12804a)
 
@@ -19,7 +19,7 @@ them to. The whole thing is a static page: HTML, CSS and plain JavaScript.
 
 ## Screenshots
 
-**Dashboard** — one search box for all 68 tools, categories in the sidebar, the tools people use
+**Dashboard** — one search box for all 74 tools, categories in the sidebar, the tools people use
 most up front.
 
 ![Free Jellykit dashboard](https://arpitgoswami.github.io/free-jellykit/assets/img/home.jpg)
@@ -37,7 +37,7 @@ and a ⌘K command palette.
 
 ## What you get
 
-- **68 working tools** across 13 categories — not links, not placeholders. Each one does the real job
+- **74 working tools** across 13 categories — not links, not placeholders. Each one does the real job
   in the browser.
 - **No account, no email, no limits.** Nothing to sign up to, nothing to pay for.
 - **No uploads.** Images never leave your device, PDFs are rebuilt with `pdf-lib` locally, and text
@@ -48,31 +48,32 @@ and a ⌘K command palette.
 - **Works offline** once the page has loaded, and on phones as well as desktops.
 - **No trackers, no analytics, no third-party scripts** at runtime apart from the web font.
 
-## All 68 tools
+## All 74 tools
 
 | Category | Tools |
 | --- | --- |
-| **Images** (7) | Image Compressor · Image Converter · Image Resizer · Image Rotator · Photo Filters · Favicon Generator · Photo Editor |
-| **PDF** (5) | Merge PDF · Split PDF · Images to PDF · PDF Page Editor · Compress PDF |
+| **Images** (10) | Image Compressor · Image Converter · Image Resizer · Image Rotator · Photo Filters · Favicon Generator · Photo Editor · Image Cropper · Screenshot Studio · EXIF Viewer & Remover |
+| **PDF** (6) | Merge PDF · Split PDF · Images to PDF · PDF Page Editor · Compress PDF · PDF Viewer |
 | **Data** (5) | JSON Formatter · CSV to JSON · JSON to CSV · CSV Analyzer · CSV Studio |
 | **Developer** (11) | Base64 Encoder · URL Encoder · HTML Entities · Hash Generator · UUID Generator · Timestamp Converter · Regex Tester · Diff Checker · JWT Decoder · SQL Formatter · YAML to JSON |
 | **Text** (13) | Word Counter · Character Counter · Text Analyzer · Case Converter · Remove Duplicate Lines · Sort Lines · Reverse Lines · Remove Empty Lines · Extract Emails · Extract URLs · Find & Replace · Lorem Ipsum Generator · Markdown Editor |
 | **Design** (7) | Color Picker · Gradient Generator · Shadow Generator · Border Radius · Contrast Checker · Palette Generator · Type Scale |
 | **Career** (1) | Cover Letter Builder |
-| **Files** (2) | ZIP Creator · File Type Detector |
+| **Files** (3) | ZIP Creator · ZIP Extractor · File Type Detector |
 | **Utilities** (6) | Unit Converter · Percentage Calculator · Aspect Ratio Calculator · Unix Timestamp · QR Code Generator · Scientific Calculator |
 | **Business** (3) | Invoice Generator · Profit Margin Calculator · Compound Interest |
 | **Social** (2) | Social Character Counter · Caption Formatter |
-| **Security** (3) | Password Generator · Passphrase Generator · Random String Generator |
+| **Security** (4) | Password Generator · Passphrase Generator · Random String Generator · Text Redactor |
 | **Media** (3) | Audio Inspector · Video Frame Extractor · Audio Trimmer |
 
 ## How the "no upload" part actually works
 
 | What you do | What runs it |
 | --- | --- |
-| Compress, resize, crop, convert images | `<canvas>` + `toBlob()` in your tab |
+| Compress, crop, resize, frame, convert images | `<canvas>` + `toBlob()` in your tab |
+| Read EXIF, GPS and camera tags, then strip them | a small tag parser over the JPEG bytes |
 | Merge, split, rotate, sign PDFs, images → PDF | `pdf-lib` (vendored) |
-| Render and edit PDF pages | `pdf.js` (vendored) |
+| Render, read and edit PDF pages | `pdf.js` (vendored) |
 | Read and write ZIPs | `JSZip` (vendored) |
 | QR codes | `qrcode.js` (vendored) |
 | YAML ↔ JSON | `js-yaml` (vendored) |
@@ -101,6 +102,7 @@ assets/
   tools-utils.js        utilities
   tools-misc.js         business, social, security, media, files, career
   tools-popular.js      the popular tools rebuilt as full workspaces
+  tools-extra.js        cropper, screenshot studio, EXIF viewer, PDF viewer, ZIP extractor, redactor
   vendor/               pdf-lib, pdf.js, JSZip, js-yaml, qrcode — checked in, no CDN
   img/                  screenshots and social preview image
 ```
