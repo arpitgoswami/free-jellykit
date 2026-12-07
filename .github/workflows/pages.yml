@@ -22,6 +22,8 @@ jobs:
           base="https://jellykit-tools-f4kptn.freebuff.site"
           files=(
             index.html
+            robots.txt
+            sitemap.xml
             assets/styles.css
             assets/core.js
             assets/ui.js
@@ -35,6 +37,10 @@ jobs:
             assets/tools-utils.js
             assets/tools-misc.js
             assets/tools-popular.js
+            assets/img/og.jpg
+            assets/img/home.jpg
+            assets/img/tools.jpg
+            assets/img/tool.jpg
             assets/vendor/jszip.min.js
             assets/vendor/pdf-lib.min.js
             assets/vendor/qrcode.js
