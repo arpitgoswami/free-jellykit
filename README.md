@@ -1,4 +1,4 @@
-# Jellykit
+# Free Jellykit
 
 **68 free browser tools for images, PDFs, data, code, text and files — no sign-up, no uploads, no server.**
 
@@ -8,6 +8,8 @@
 ![uploads](https://img.shields.io/badge/uploads-none-12804a)
 
 **[Open the live site →](https://arpitgoswami.github.io/free-jellykit/)**
+
+If a tool here saves you a minute, you can [buy me a coffee](https://buymeacoffee.com/arpitgoswami) — it keeps the site free and ad-free.
 
 Every tool runs inside the tab. Files you pick are read with the browser's File API, processed in
 memory and handed back to you — they are never sent anywhere, because there is no backend to send
@@ -20,7 +22,7 @@ them to. The whole thing is a static page: HTML, CSS and plain JavaScript.
 **Dashboard** — one search box for all 68 tools, categories in the sidebar, the tools people use
 most up front.
 
-![Jellykit dashboard](https://arpitgoswami.github.io/free-jellykit/assets/img/home.jpg)
+![Free Jellykit dashboard](https://arpitgoswami.github.io/free-jellykit/assets/img/home.jpg)
 
 **Every category, browsable** — colour-coded cards, a live filter on each category page, favourites
 and a ⌘K command palette.
